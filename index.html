@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小面与小天的幸福记录</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="lockScreen" class="lock-screen" aria-label="密匙入口">
+        <div class="lock-panel">
+          <div class="lock-badge" aria-hidden="true">♡</div>
+          <p class="eyebrow">Private Album</p>
+          <h1>小面与小天的幸福记录</h1>
+          <form id="unlockForm" class="unlock-form">
+            <label for="secretInput">输入密匙</label>
+            <div class="secret-row">
+              <input id="secretInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="四位密匙">
+              <button type="submit" aria-label="进入">进入</button>
+            </div>
+            <p id="lockHint" class="hint" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="welcomeScreen" class="welcome-screen" aria-hidden="true">
+        <div class="heart-field" aria-hidden="true"></div>
+        <h2>欢迎来到小面与小天的幸福生活</h2>
+      </section>
+
+      <section id="homeScreen" class="home-screen is-hidden" aria-label="幸福记录首页">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Happy Days</p>
+            <h1>小面与小天的幸福记录</h1>
+          </div>
+          <button id="lockAgain" class="icon-button" type="button" title="锁定页面" aria-label="锁定页面">⌁</button>
+        </header>
+
+        <div class="summary">
+          <div>
+            <span id="totalCount">0</span>
+            <p>条幸福记录</p>
+          </div>
+          <div>
+            <span id="photoCount">0</span>
+            <p>张珍藏照片</p>
+          </div>
+        </div>
+
+        <nav class="section-grid" aria-label="记录分类">
+          <a class="record-card travel-card" href="#travel" data-section-link="travel">
+            <span class="card-icon">✈</span>
+            <span>
+              <strong>旅游记录</strong>
+              <small>山川湖海，一起出发</small>
+            </span>
+          </a>
+          <a class="record-card daily-card" href="#daily" data-section-link="daily">
+            <span class="card-icon">⌂</span>
+            <span>
+              <strong>日常记录</strong>
+              <small>普通日子，也会发光</small>
+            </span>
+          </a>
+        </nav>
+      </section>
+
+      <section id="detailScreen" class="detail-screen is-hidden" aria-live="polite">
+        <header class="detail-topbar">
+          <button id="backHome" class="icon-button" type="button" title="返回" aria-label="返回">‹</button>
+          <div>
+            <p id="detailEyebrow" class="eyebrow">Record</p>
+            <h1 id="detailTitle">记录</h1>
+          </div>
+        </header>
+
+        <form id="recordForm" class="editor-panel">
+          <label for="recordText">写下这一刻</label>
+          <textarea id="recordText" rows="5" placeholder="今天想记录什么幸福瞬间？"></textarea>
+
+          <div class="upload-row">
+            <label class="upload-button" for="photoInput">
+              <span>＋</span>
+              添加图片
+            </label>
+            <input id="photoInput" type="file" accept="image/*" multiple>
+            <span id="photoStatus">未选择图片</span>
+          </div>
+
+          <div id="previewStrip" class="preview-strip" aria-label="图片预览"></div>
+          <button class="save-button" type="submit">保存记录</button>
+        </form>
+
+        <div id="recordList" class="record-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
